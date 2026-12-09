@@ -35,7 +35,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 | Salida de la UART | La antigua, `combo1` y `combo2` imprimen el mismo texto (12 caracteres); `exp2` con la RAM original reinicia y repite `IN` 10 veces | `docs/uart_*.txt` |
 | Síntesis genérica con Yosys | Las seis versiones (2 originales del curso y 4 propias) sintetizan sin errores ni avisos. Costo de las correcciones: flash 271 -> 272 celdas (`exp2`), RAM 404 -> 415 (`exp2`, +2,7 %) | `synth/resumen.md`, `synth/logs/` |
 
-Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`. Diagramas de estados de la RAM y netlists: `docs/diagramas.md`.
+Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`. Diagramas de estados de la RAM: `docs/diagramas.md`.
 
 ## Capturas de GTKWave
 

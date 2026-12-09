@@ -4,7 +4,7 @@
 
 ![FSM de la RAM, original](img/fsm_ram_original.png)
 
-Diagrama de estados de `MappedSPIRAM.v` (versión original del curso), **dibujado a partir del código; no lo genera Yosys**. En rojo, los dos puntos que causan los defectos medidos: `CS_N` baja en una fase cualquiera del reloj libre (flanco perdido, ver `bugs.md`) y `RECEIVE` hace solo 31 desplazamientos (Bug 2).
+Diagrama de estados de `MappedSPIRAM.v` (versión original del curso), **dibujado a partir del código; no lo genera ninguna herramienta**. En rojo, los dos puntos que causan los defectos medidos: `CS_N` baja en una fase cualquiera del reloj libre (flanco perdido, ver `bugs.md`) y `RECEIVE` hace solo 31 desplazamientos (Bug 2).
 
 ## Diagrama de estados de la RAM, variante propia `exp2`
 
@@ -17,11 +17,11 @@ Mismo dibujo para `rtl/MappedSPIRAM_exp2.v`. En azul, lo que cambia: el estado n
 ![Netlist RAM original](img/rtl_ram_original.svg)
 ![Netlist RAM exp2](img/rtl_ram_exp2.svg)
 
-Generadas por Yosys a partir del Verilog (`read_verilog; hierarchy; proc; opt; show`), para el controlador original y para `exp2`. Son la estructura que interpreta la herramienta, con registros, multiplexores y comparadores sin nombres de señal intermedios: no están pensadas para leerse, solo para mostrar el tamaño y la estructura del circuito. No son una síntesis con las celdas de un chip real (ver `synth/resumen.md`).
+Generadas por Yosys (`read_verilog; hierarchy; proc; opt; show`) a partir de `MappedSPIRAM.v` original y de `rtl/MappedSPIRAM_exp2.v`. Se incluyen como constancia de que la herramienta procesó ambas versiones. A este tamaño **no están pensadas para leerse**: son registros, multiplexores y comparadores sin nombres de señal intermedios (el SVG se puede ampliar en el navegador). No son una síntesis con las celdas de un chip real; para eso ver `synth/resumen.md`.
 
 ## Regenerar las imágenes
 
-Requisitos: `graphviz` y `yosys`.
+Requisitos: `graphviz` y `yosys`. Las fuentes `.dot` están en `docs/diagramas/`.
 
 ```bash
 dot -Tpng -Gdpi=130 docs/diagramas/fsm_ram_original.dot -o docs/img/fsm_ram_original.png
