@@ -54,4 +54,4 @@ Comparando la secuencia de palabras con `705a9c8`, coincide hasta la 131; en la 
 - Una lectura de `combo2` con valores `x`.
 - Interpretar el texto que imprime el firmware (no tengo su código fuente).
 - Bugs 2 y 3 (RAM): medir con el mismo método.
-- Síntesis con Yosys: no realizada (ver README).
+- Síntesis con el flujo de Tiny Tapeout (PDK sky130) y temporización real: no realizada; solo síntesis genérica (ver `synth/resumen.md`).

@@ -15,7 +15,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 
 **No hecho**
 - Pruebas en FPGA ni en el chip fabricado.
-- Síntesis con Yosys (no la ejecuté; no hay archivos de síntesis en este repo).
+- Síntesis con el flujo de Tiny Tapeout (PDK sky130) con área y temporización reales: solo hice síntesis genérica con Yosys (ver `synth/`).
 - Simulación con temporización real (post-síntesis): todo es simulación **RTL** con el modelo de memoria del curso.
 - Corrección del Bug 3 (escritura sin WREN) ni del bit de más en las escrituras de la RAM.
 
@@ -33,6 +33,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 | RAM, Bug 3 (escritura sin WREN) | En ninguna versión hay un WREN antes de las escrituras; el modelo de simulación las acepta igual. Sin corrección | `docs/bugs.md` |
 | RAM, variante propia con captura de 32 bits (`combo2`) | 0 de 56 lecturas con `rdata` distinto del cable (antes 7 en `combo1`); queda una lectura con `x` sin explicar | `docs/combo2_salida.txt` |
 | Salida de la UART | La antigua, `combo1` y `combo2` imprimen el mismo texto (12 caracteres); `exp2` con la RAM original reinicia y repite `IN` 10 veces | `docs/uart_*.txt` |
+| Síntesis genérica con Yosys | Las seis versiones (2 originales del curso y 4 propias) sintetizan sin errores ni avisos. Costo de las correcciones: flash 271 -> 272 celdas (`exp2`), RAM 404 -> 415 (`exp2`, +2,7 %) | `synth/resumen.md`, `synth/logs/` |
 
 Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`.
 
@@ -51,6 +52,7 @@ Este ejemplo es de la familia de 0 ns; las demás transacciones corridas (280 a 
 ## Limitaciones y pendientes
 
 - Todo es simulación RTL con los modelos de memoria del curso; la temporización del primer bit de datos y la aceptación de escrituras sin WREN son las de esos modelos, no necesariamente las de un chip real.
+- La síntesis es genérica (`synth` de Yosys, sin PDK ni temporización): los recuentos de celdas comparan variantes entre sí, no dan área ni frecuencia en el chip.
 - Las variantes de `rtl/` son experimentos para comprobar causas, no versiones definitivas ni probadas en hardware.
 - Sin explicar: el bit de más en las escrituras de la RAM (65 flancos en vez de 64) y una lectura de `combo2` con valores `x`.
 - No interpreto el texto que imprime el firmware: solo tengo su `.hex`, no el código fuente.
@@ -61,10 +63,11 @@ Este ejemplo es de la familia de 0 ns; las demás transacciones corridas (280 a 
 - `rtl/`: variantes propias (ver `rtl/README.md`).
 - `docs/`: bugs, resultados y salidas de las corridas.
 - `firmware/`: nota sobre el firmware usado (ver `firmware/README.md`).
+- `synth/`: síntesis genérica con Yosys (`scripts/sintetizar.py`), con un log por archivo.
 
 ## Cómo reproducir
 
-Requisitos: `iverilog`, `python3`, `git` (y `gtkwave` opcional). Los scripts esperan los repositorios del curso en `~/repositorio`; se pueden mover con las variables `CURSO` y `FEMTO`.
+Requisitos: `iverilog`, `python3`, `git` (y `gtkwave` y `yosys` opcionales). Los scripts esperan los repositorios del curso en `~/repositorio`; se pueden mover con las variables `CURSO` y `FEMTO`.
 
 ```bash
 mkdir -p ~/repositorio && cd ~/repositorio
@@ -79,6 +82,7 @@ cd femto-un-vlsi
 ./scripts/simular_combo.sh rtl/MappedSPIFlash_exp2.v rtl/MappedSPIRAM_exp2.v combo2   # ... + captura de 32 bits
 python3 scripts/comparar_rdata.py /tmp/versiones/combo2.vcd        # Bug 2: dato del cable contra rdata
 python3 scripts/decodificar_uart.py /tmp/versiones/combo2.vcd      # salida de la UART
+python3 scripts/sintetizar.py                                       # síntesis genérica con Yosys
 
 # comparar la secuencia de instrucciones contra la version antigua
 M="femto0.mapped_spi_flash.rdata femto0.mapped_spi_flash.rbusy"
