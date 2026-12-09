@@ -1,0 +1,29 @@
+caida de CS: 1836600 ns | retardo hasta la primera subida de SCK (>= caida): 0 ns
+ventana sugerida para GTKWave: de 1836000 ns a 1841000 ns
+t rel (ns)  senal valor
+      -440  SCK  1
+      -240  SCK  0
+         0  CS_N 0
+         0  SCK  1
+       200  SCK  0
+       440  SCK  1
+       640  SCK  0
+       880  SCK  1
+      1080  SCK  0
+      1320  SCK  1
+      1520  SCK  0
+      1760  SCK  1
+      1960  SCK  0
+      2200  SCK  1
+      2400  SCK  0
+      2440  MOSI 1
+      2640  SCK  1
+      2840  SCK  0
+      3080  SCK  1
+      3280  SCK  0
+      3320  MOSI 0
+      3520  SCK  1
+      3720  SCK  0
+      3960  SCK  1
+      4160  SCK  0
+      4400  SCK  1
