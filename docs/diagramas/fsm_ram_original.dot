@@ -1,0 +1,15 @@
+digraph ram_original {
+  rankdir=LR; node [shape=box, style=rounded, fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+  START [label="START\nCS_N=1, rbusy=0"];
+  WAIT_INST [label="WAIT_INST\nespera rd / wr"];
+  WAIT_SCLK [label="WAIT_SCLK"];
+  SEND [label="SEND\ndesplaza cmd_addr"];
+  RECEIVE [label="RECEIVE\ndesplaza MISO"];
+  START -> WAIT_INST;
+  WAIT_INST -> WAIT_SCLK [label="rd o wr\nCS_N=0 en una fase cualquiera\ndel reloj libre", color=red, fontcolor=red];
+  WAIT_SCLK -> SEND;
+  SEND -> SEND [label="clk_div y snd_bitcount != 1"];
+  SEND -> RECEIVE [label="clk_div y snd_bitcount == 1"];
+  RECEIVE -> RECEIVE [label="clk_div y rcv_bitcount > 1\n(31 desplazamientos: Bug 2)", color=red, fontcolor=red];
+  RECEIVE -> START [label="clk_div y rcv_bitcount <= 1"];
+}

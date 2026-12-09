@@ -35,7 +35,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 | Salida de la UART | La antigua, `combo1` y `combo2` imprimen el mismo texto (12 caracteres); `exp2` con la RAM original reinicia y repite `IN` 10 veces | `docs/uart_*.txt` |
 | Síntesis genérica con Yosys | Las seis versiones (2 originales del curso y 4 propias) sintetizan sin errores ni avisos. Costo de las correcciones: flash 271 -> 272 celdas (`exp2`), RAM 404 -> 415 (`exp2`, +2,7 %) | `synth/resumen.md`, `synth/logs/` |
 
-Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`.
+Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`. Diagramas de estados de la RAM y netlists: `docs/diagramas.md`.
 
 ## Capturas de GTKWave
 
@@ -62,6 +62,7 @@ Este ejemplo es de la familia de 0 ns; las demás transacciones corridas (280 a 
 - `scripts/`: análisis de VCD y simulación (`analizar_spi.py`, `analizar_ram.py`, `muestrear_vcd.py`, `valores_vcd.py`, `comparar_secuencias.py`, `comparar_rdata.py`, `decodificar_uart.py`, `ventana_gtkwave.py`, `comparar_versiones.sh`, `simular_variante.sh`, `simular_combo.sh`).
 - `rtl/`: variantes propias (ver `rtl/README.md`).
 - `docs/`: bugs, resultados y salidas de las corridas.
+- `docs/diagramas.md` y `docs/diagramas/`: diagramas de estados de la RAM (original y `exp2`), netlists de Yosys y sus fuentes `.dot`.
 - `firmware/`: nota sobre el firmware usado (ver `firmware/README.md`).
 - `synth/`: síntesis genérica con Yosys (`scripts/sintetizar.py`), con un log por archivo.
 

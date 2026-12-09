@@ -1,0 +1,17 @@
+digraph ram_exp2 {
+  rankdir=LR; node [shape=box, style=rounded, fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+  START [label="START\nCS_N=1, rbusy=0"];
+  WAIT_INST [label="WAIT_INST\nespera rd / wr\n(CS_N sigue en 1)"];
+  ALIGN [label="ALIGN (nuevo)\nespera div_counter == 1", color=blue, fontcolor=blue];
+  WAIT_SCLK [label="WAIT_SCLK"];
+  SEND [label="SEND\ndesplaza cmd_addr"];
+  RECEIVE [label="RECEIVE\ndesplaza MISO"];
+  START -> WAIT_INST;
+  WAIT_INST -> ALIGN [label="rd o wr", color=blue, fontcolor=blue];
+  ALIGN -> WAIT_SCLK [label="div_counter == 1\nCS_N=0 siempre en la misma fase", color=blue, fontcolor=blue];
+  WAIT_SCLK -> SEND;
+  SEND -> SEND [label="clk_div y snd_bitcount != 1"];
+  SEND -> RECEIVE [label="clk_div y snd_bitcount == 1\n(lectura: captura el bit 0)", color=blue, fontcolor=blue];
+  RECEIVE -> RECEIVE [label="clk_div y rcv_bitcount != 0\n(31 desplazamientos mas el del bit 0)", color=blue, fontcolor=blue];
+  RECEIVE -> START [label="clk_div y rcv_bitcount == 0", color=blue, fontcolor=blue];
+}
