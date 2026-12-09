@@ -11,9 +11,6 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 - Medí el bug de la flash en tres versiones del controlador y el defecto de la RAM; deduje su causa en el código y la comprobé con experimentos.
 - Probé cuatro variantes de Verilog (`rtl/`): dos para la flash y dos para la RAM.
 
-**Hecho por mí durante el semestre, en equipo**
-- Escribir Verilog de las correcciones del equipo y simular la flash y la RAM. No guardé esos archivos en un repositorio propio, así que no puedo mostrarlos aquí; este repositorio reproduce el trabajo con mediciones propias.
-
 **Hecho por el curso o por el equipo (no es mío)**
 - El diseño de femto_UN, el testbench, los modelos de memoria, el firmware y la documentación de los tres bugs.
 - La corrección de la flash del commit `b28ff83` (autor: cicamargoba).
