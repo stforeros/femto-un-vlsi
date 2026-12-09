@@ -4,14 +4,6 @@
 - femto_UN (RTL del SoC, historial de las versiones del controlador): https://github.com/cicamargoba/femto_UN.git
 - VLSI (testbench, modelos de memoria, firmware, documentación de los bugs): https://github.com/cicamargoba/VLSI
 
-## Trabajo de compañeros (consultado como referencia)
-Los consulté para entender qué se hizo en el semestre. **No copié código ni texto de ellos**: los scripts, las variantes de Verilog y los documentos de este repositorio salen de mis propias simulaciones.
-- https://github.com/dvillamor0/femto_UN
-- https://github.com/mperezvar/VLSI
-- https://jvillanuevag.github.io/VLSI/docs/
-- https://github.com/dmejiaho/femto_UN_versiones
-- https://github.com/Dylan-Yusseph/Temas_Avanzados_Electronica_Digital_UNAL
-
 ## Qué viene de dónde
 
 | Material | Origen |

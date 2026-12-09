@@ -14,7 +14,6 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 **Hecho por el curso o por el equipo (no es mío)**
 - El diseño de femto_UN, el testbench, los modelos de memoria, el firmware y la documentación de los tres bugs.
 - La corrección de la flash del commit `b28ff83` (autor: cicamargoba).
-- El trabajo de mis compañeros (ver `REFERENCIAS.md`).
 
 **No hecho**
 - Pruebas en FPGA ni en el chip fabricado.
