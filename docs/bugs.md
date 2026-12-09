@@ -38,7 +38,6 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
 - **Corrección propia** (`rtl/MappedSPIRAM_exp1.v`): estado nuevo `ALIGN`. `WAIT_INST` ya no baja `CS_N`; `ALIGN` espera `div_counter == 1` y entonces baja CS, así toda transacción empieza en la misma fase. `rbusy`/`wbusy` se activan igual que antes.
 - **Resultado** (flash `exp2` + RAM `exp1`, corrida `combo1`, `docs/combo1_salida.txt`): 0 de 116 transacciones corridas (antes 7 y 70); retardo CS->SCK constante de 160 ns en las 116; sin reinicios del firmware (2 apariciones de `0x10137`, las del arranque); 163 valores distintos del PC, como la versión antigua. Con `scripts/comparar_secuencias.py`, la secuencia de palabras de la flash coincide con la de la versión antigua en las 1563 posiciones completas (la 1564.ª era una lectura cortada por el fin de la simulación), tras colapsar las vueltas de los bucles de espera; el control con `exp2` sola diverge en la posición 102.
 - **Limitaciones:** simulación RTL con el modelo del curso, sin hardware; la comparación ignora cuántas veces gira cada bucle de espera y no compara datos de RAM ni la salida de la UART.
-- **Autoría:** ejecución de las simulaciones y mediciones mías; el diagnóstico, los scripts y la variante `ALIGN` los desarrollé con asistencia de Claude (IA).
 - **Sin resolver:** el bit de más en las escrituras (65 flancos) y una lectura de `combo2` que sigue con valores `x`.
 - **Aparte, también medido:** las 53 y 112 escrituras normales llevan 33 bits de datos (65 flancos); la RAM se queda con los primeros 32. Ninguna escritura va precedida de un WREN real (el comando `0x6` que aparece en exp2 es una lectura corrida, no un WREN). Las lecturas normales llevan 32 bits en el cable.
 
@@ -49,11 +48,9 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
 - **Corrección propia** (`rtl/MappedSPIRAM_exp2.v`, sobre `exp1`): captura el bit 0 en el evento de la transición `SEND`->`RECEIVE` y sale de `RECEIVE` con `rcv_bitcount == 0`. La longitud en el cable no cambia (64 flancos en lecturas).
 - **Resultado** (`combo2` = flash `exp2` + RAM `exp2`, `docs/combo2_salida.txt`, `docs/rdata_combo2.txt`): 55 de 56 lecturas con `rdata` igual al cable y una con `x`; 0 transacciones corridas; 160 ns constantes de CS a SCK. Con `scripts/comparar_secuencias.py`, la secuencia de palabras de la flash coincide con la de `combo1` en las 1563 posiciones comunes y `combo2` avanza más; contra la versión antigua también coincide en 1563 posiciones.
 - **Limitaciones:** simulación RTL con el modelo `spiram.v` del curso; la temporización del primer bit de datos del esclavo es la de ese modelo, no necesariamente la de un chip real.
-- **Autoría:** ejecución mía; diagnóstico, script y variante desarrollados con asistencia de Claude (IA).
 
 
 ## Comprobación final: salida de la UART
 - **Qué se mide** (`scripts/decodificar_uart.py`): se decodifica la línea `uart_tx` del VCD (8N1; el ancho de bit, 8320 ns, se mide en el propio VCD) y se compara el texto entre versiones.
 - **Resultado:** la versión antigua, `combo1` y `combo2` imprimen el mismo texto de 12 caracteres, sin errores de formato. `exp2` con la RAM original, que reinicia el firmware, imprime `IN\n` diez veces: la UART refleja el reinicio y el decodificador detecta diferencias reales.
 - **Limitaciones:** simulación RTL de 18,9 ms con los modelos del curso; solo se ve lo que el firmware imprime en ese tiempo; no interpreto el texto porque solo tengo el `.hex` del firmware.
-- **Autoría:** ejecución mía; script y análisis desarrollados con asistencia de Claude (IA).
