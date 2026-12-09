@@ -3,6 +3,11 @@
 Uso: comparar_secuencias.py palabras_A.txt palabras_B.txt
 Colapsa repeticiones consecutivas de bloques de 1 a 6 palabras (bucles de espera) y compara."""
 import sys
+def quitar_x_final(w):
+    # la simulacion puede cortarse a media lectura y dejar una palabra con x al final
+    while w and (w[-1] == "x" or "x" in w[-1][2:]):
+        w = w[:-1]
+    return w
 def colapsar(w):
     cambio = True
     while cambio:
@@ -19,7 +24,7 @@ def colapsar(w):
                     out.append(w[i]); i += 1
             w = out
     return w
-a, b = [colapsar([l.strip() for l in open(f) if l.strip()]) for f in sys.argv[1:3]]
+a, b = [colapsar(quitar_x_final([l.strip() for l in open(f) if l.strip()])) for f in sys.argv[1:3]]
 print("longitud tras colapsar bucles: A=%d B=%d" % (len(a), len(b)))
 n = min(len(a), len(b))
 for i in range(n):
