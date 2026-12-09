@@ -18,7 +18,7 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
 - **Corrección (según el diff de `b6751f9` a `b28ff83`):** (1) `CLK` y el divisor de reloj se ponen a 0 mientras la FSM espera en `WAIT_STRB`, lo que detiene la oscilación de SCK con CS en alto; (2) en `SEND`, `snd_bitcount` arranca en 31 y la condición de salida pasa de `== 1` a `== 0`; (3) `RECEIVE` avanza con una señal nueva, `clk_div_rise` (pulso a mitad del periodo del divisor), en lugar de `clk_div`, y termina cuando `rcv_bitcount == 1` capturando ese último bit, en vez de esperar a `== 0`. Mi interpretación: la versión antigua hacía una iteración de recepción de más, que es el ciclo extra del curso.
 - **Autoría:** medición y análisis, míos. La corrección es el commit `b28ff83` de `cicamargoba` (2026-09-28) en femto_UN; no la escribí yo.
 - **Limitación:** es simulación RTL. El efecto en el chip real (leer 0x06 en lugar de 0x03) lo documentan otros trabajos con pruebas en hardware, no este.
-- **Capturas:** TODO (`docs/img/`).
+- **Capturas:** no hay del Bug 1 de la flash; las de las transacciones de RAM están en el README (`docs/img/`).
 
 ## Bug 2: RAM captura 31 bits
 (Del curso: el controlador termina antes y el bit 31 queda con el valor anterior.)
