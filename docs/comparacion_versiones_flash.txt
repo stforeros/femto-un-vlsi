@@ -1,0 +1,30 @@
+== version 705a9c8 (2025-10-22) ==
+Transacciones: 1967
+subidas dentro       {64: 717, 65: 1250}
+subidas = CS baja    {0: 1723, 1: 244}
+subidas = CS sube    {1: 1967}
+bajadas dentro       {64: 473, 65: 1494}
+bajadas = CS baja    {0: 1494, 1: 473}
+bajadas = CS sube    {0: 1967}
+Subidas con CS en alto: 28374
+Retardo CS baja -> 1a subida de SCK (ps), mas frecuentes: [(40000, 1250), (80000, 473), (0, 244)]
+== version b6751f9 (2025-10-31) ==
+Transacciones: 1967
+subidas dentro       {64: 717, 65: 1250}
+subidas = CS baja    {0: 1723, 1: 244}
+subidas = CS sube    {1: 1967}
+bajadas dentro       {64: 473, 65: 1494}
+bajadas = CS baja    {0: 1494, 1: 473}
+bajadas = CS sube    {0: 1967}
+Subidas con CS en alto: 28374
+Retardo CS baja -> 1a subida de SCK (ps), mas frecuentes: [(40000, 1250), (80000, 473), (0, 244)]
+== version b28ff83 (2026-09-28) ==
+Transacciones: 2426
+subidas dentro       {64: 2426}
+subidas = CS baja    {0: 2426}
+subidas = CS sube    {0: 2426}
+bajadas dentro       {64: 2426}
+bajadas = CS baja    {0: 2426}
+bajadas = CS sube    {0: 2426}
+Subidas con CS en alto: 33
+Retardo CS baja -> 1a subida de SCK (ps), mas frecuentes: [(80000, 2426)]
