@@ -13,10 +13,11 @@ Reproducir: `./scripts/comparar_versiones.sh` y `./scripts/simular_variante.sh r
 Salida de las corridas del curso: `docs/comparacion_versiones_flash.txt`.
 
 ## Hallazgo: exp2 no ejecuta el programa completo
-Comparando la secuencia de palabras con `705a9c8`, coincide hasta la 131; en la 132 (justo después de un `ret`) exp2 entrega las instrucciones de arranque (`0x10137`...). Se repite cada 131 palabras (22 apariciones de `0x10137` contra 2 en la antigua). Causa sin determinar; hipótesis: dato incorrecto en `lw ra,0(sp)`.
+Comparando la secuencia de palabras con `705a9c8`, coincide hasta la 131; en la 132 (justo después de un `ret`) exp2 entrega las instrucciones de arranque (`0x10137`...). Se repite cada 131 palabras (22 apariciones de `0x10137` contra 2 en la antigua). Causa medida: lectura de RAM con un flanco de SCK perdido (comando y dirección desplazados un bit) que entrega `0x7fffffff`; ver docs/bugs.md.
 
 ## Pendiente
-- Explicar el reinicio de exp2 (ver el dato leído en el `lw ra` previo al `ret`).
+- Causa del flanco perdido en la RAM (leer `MappedSPIRAM.v`) y corrección propia.
+- Con la RAM corregida, repetir la comparación de palabras de exp2 contra la versión antigua.
 - Bugs 2 y 3 (RAM): medir con el mismo método.
 - Síntesis con Yosys: TODO.
 - Capturas de GTKWave en `docs/img/`: TODO.

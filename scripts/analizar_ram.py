@@ -50,9 +50,9 @@ for i, (tt, v) in enumerate(zip(cst, csv)):
     trans.append((tt, len(ed), mo, mi))
 print("transacciones RAM:", len(trans))
 print("%-4s %-10s %-5s %-6s %-9s %s" % ("#", "t_ns", "SCK", "cmd", "addr", "datos"))
-cmds = Counter(); sin_wren = 0; bits_lect = Counter(); bits_esc = Counter(); prev = None
+cmds = Counter(); nes = Counter(); sin_wren = 0; bits_lect = Counter(); bits_esc = Counter(); prev = None
 for n, (tt, ne, mo, mi) in enumerate(trans):
-    cmd = hx(mo[:8]); cmds[cmd] += 1
+    cmd = hx(mo[:8]); cmds[cmd] += 1; nes[ne] += 1
     addr = hx(mo[8:32]) if ne > 8 else "-"
     if cmd == "0x3": dat = "MISO " + hx(mi[32:]) + " (%d bits)" % len(mi[32:]); bits_lect[len(mi[32:])] += 1
     elif cmd == "0x2":
@@ -61,6 +61,21 @@ for n, (tt, ne, mo, mi) in enumerate(trans):
     else: dat = ""
     if n < N or T0 <= tt // 1000 <= T1: print("%-4d %-10d %-5d %-6s %-9s %s" % (n, tt // 1000, ne, cmd, addr, dat))
     prev = cmd
-print("comandos:", dict(cmds))
+print("comandos:", dict(cmds)); print("transacciones por numero de flancos SCK:", dict(sorted(nes.items())))
 print("lecturas (0x3): bits de datos por lectura en el cable:", dict(bits_lect))
 print("escrituras (0x2): bits de datos:", dict(bits_esc), "| sin 0x6 inmediatamente antes:", sin_wren)
+
+# --- relacion entre transacciones corridas (flanco perdido) y la posicion de SCK respecto a CS ---
+def d0(tt):
+    i = bisect.bisect_left(subidas, tt)
+    return subidas[i] - tt if i < len(subidas) else None
+def dprev(tt):
+    i = bisect.bisect_right(subidas, tt) - 1
+    return tt - subidas[i] if i >= 0 else None
+g = {"corridas": (Counter(), Counter()), "normales": (Counter(), Counter())}
+for tt, ne, mo, mi in trans:
+    k = "corridas" if hx(mo[:8]) in ("0x4", "0x6") else "normales"
+    g[k][0][d0(tt)] += 1; g[k][1][dprev(tt)] += 1
+for k, (a, b) in g.items():
+    print("%s (%d): retardo CS baja -> subida >= (ps) %s" % (k, sum(a.values()), a.most_common(6)))
+    print("%s: tiempo desde la subida anterior hasta CS baja (ps) %s" % (k, b.most_common(6)))
