@@ -2,7 +2,6 @@
 
 Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32 Quark) con UART y controladores SPI para flash y RAM, pensado para Tiny Tapeout. El chip tuvo fallos de fábrica en esos controladores; algunos se pueden corregir en Verilog. Este repositorio **mide** esos fallos en simulación, encuentra su causa en el código y prueba correcciones propias.
 
-> **Asistencia de IA.** El diagnóstico, los scripts de análisis, las variantes de Verilog y la redacción de estos documentos los desarrollé con ayuda de Claude (Anthropic). Las simulaciones las ejecuté yo en mi máquina y los resultados de `docs/` salen de esas corridas.
 
 ## Alcance
 
