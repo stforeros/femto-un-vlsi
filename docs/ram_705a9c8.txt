@@ -1,0 +1,45 @@
+transacciones RAM: 116
+#    t_ns       SCK   cmd    addr      datos
+0    47680      64    0x4    0x60      
+1    83920      65    0x2    0x34      MOSI 0x258 (33 bits)
+2    120400     65    0x2    0x38      MOSI 0x258 (33 bits)
+3    157000     65    0x2    0x3c      MOSI 0x258 (33 bits)
+4    201400     65    0x2    0x30      MOSI 0x4b0 (33 bits)
+5    237840     64    0x3    0x30      MISO 0x258 (32 bits)
+6    281920     65    0x2    0x30      MOSI 0x578 (33 bits)
+7    318360     64    0x3    0x30      MISO 0x2bc (32 bits)
+8    362440     65    0x2    0x30      MOSI 0x3e8 (33 bits)
+9    398880     64    0x3    0x30      MISO 0x1f4 (32 bits)
+10   458800     65    0x2    0x2c      MOSI 0xa0 (33 bits)
+11   542560     64    0x4    0x40      
+12   578920     65    0x2    0x24      MOSI 0x3e8 (33 bits)
+13   615400     65    0x2    0x28      MOSI 0x140 (33 bits)
+14   802440     64    0x3    0x28      MISO 0xa0 (32 bits)
+15   838440     64    0x3    0x24      MISO 0x1f4 (32 bits)
+16   874560     64    0x3    0x20      MISO 0xffffffff (32 bits)
+17   981760     64    0x4    0x40      
+18   1018000    65    0x2    0x24      MOSI 0x3e8 (33 bits)
+19   1054600    65    0x2    0x28      MOSI 0x140 (33 bits)
+20   1241520    64    0x3    0x28      MISO 0xa0 (32 bits)
+21   1277640    64    0x3    0x24      MISO 0x1f4 (32 bits)
+22   1313640    64    0x3    0x20      MISO 0xffffffff (32 bits)
+23   1420840    64    0x4    0x40      
+24   1457200    65    0x2    0x24      MOSI 0x3e8 (33 bits)
+25   1493680    65    0x2    0x28      MOSI 0x140 (33 bits)
+26   1680600    64    0x3    0x28      MISO 0xa0 (32 bits)
+27   1716720    64    0x3    0x24      MISO 0x1f4 (32 bits)
+28   1752840    64    0x3    0x20      MISO 0xffffffff (32 bits)
+29   1844040    64    0x3    0x2c      MISO 0x50 (32 bits)
+30   1911640    65    0x2    0x28      MOSI 0xa8 (33 bits)
+31   1948240    65    0x2    0x2c      MOSI 0xffffffff (33 bits)
+32   4178520    64    0x3    0x28      MISO 0x54 (32 bits)
+33   4214640    64    0x3    0x2c      MISO 0x7fffffff (32 bits)
+34   4282360    65    0x2    0x24      MOSI 0xffffffff (33 bits)
+35   4318960    65    0x2    0x28      MOSI 0x3e8 (33 bits)
+36   4355440    65    0x2    0x2c      MOSI 0xb0 (33 bits)
+37   4542360    64    0x3    0x2c      MISO 0x58 (32 bits)
+38   4578480    64    0x3    0x28      MISO 0x1f4 (32 bits)
+39   4614600    64    0x3    0x24      MISO 0x7fffffff (32 bits)
+comandos: {'0x4': 7, '0x2': 53, '0x3': 56}
+lecturas (0x3): bits de datos por lectura en el cable: {32: 56}
+escrituras (0x2): bits de datos: {33: 53} | sin 0x6 inmediatamente antes: 53
