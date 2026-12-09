@@ -23,7 +23,6 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 - Pruebas en FPGA ni en el chip fabricado.
 - Síntesis con Yosys (no la ejecuté; no hay archivos de síntesis en este repo).
 - Simulación con temporización real (post-síntesis): todo es simulación **RTL** con el modelo de memoria del curso.
-- Comparar la salida de la UART entre versiones.
 
 ## Resultados principales
 
@@ -37,6 +36,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 | RAM, variante propia `ALIGN` | 0 de 116 transacciones corridas; el programa ejecuta la misma secuencia de instrucciones que la versión antigua | `docs/combo1_salida.txt` |
 | RAM, Bug 2 | `rdata[31]` toma el bit 0 del `rdata` anterior (se capturan 31 bits); la predicción acierta en 238 de 238 lecturas | `docs/bugs.md`, `docs/rdata_*.txt` |
 | RAM, variante propia con captura de 32 bits (`combo2`) | 0 de 56 lecturas con `rdata` distinto del cable (antes 7 en `combo1`) | `docs/combo2_salida.txt` |
+| Salida de la UART | La antigua, `combo1` y `combo2` imprimen el mismo texto (12 caracteres); `exp2` con la RAM original reinicia y repite `IN` 10 veces | `docs/uart_*.txt` |
 
 Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`.
 

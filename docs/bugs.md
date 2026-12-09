@@ -50,3 +50,10 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
 - **Resultado** (`combo2` = flash `exp2` + RAM `exp2`, `docs/combo2_salida.txt`, `docs/rdata_combo2.txt`): 55 de 56 lecturas con `rdata` igual al cable y una con `x`; 0 transacciones corridas; 160 ns constantes de CS a SCK. Con `scripts/comparar_secuencias.py`, la secuencia de palabras de la flash coincide con la de `combo1` en las 1563 posiciones comunes y `combo2` avanza más; contra la versión antigua también coincide en 1563 posiciones.
 - **Limitaciones:** simulación RTL con el modelo `spiram.v` del curso; la temporización del primer bit de datos del esclavo es la de ese modelo, no necesariamente la de un chip real.
 - **Autoría:** ejecución mía; diagnóstico, script y variante desarrollados con asistencia de Claude (IA).
+
+
+## Comprobación final: salida de la UART
+- **Qué se mide** (`scripts/decodificar_uart.py`): se decodifica la línea `uart_tx` del VCD (8N1; el ancho de bit, 8320 ns, se mide en el propio VCD) y se compara el texto entre versiones.
+- **Resultado:** la versión antigua, `combo1` y `combo2` imprimen el mismo texto de 12 caracteres, sin errores de formato. `exp2` con la RAM original, que reinicia el firmware, imprime `IN\n` diez veces: la UART refleja el reinicio y el decodificador detecta diferencias reales.
+- **Limitaciones:** simulación RTL de 18,9 ms con los modelos del curso; solo se ve lo que el firmware imprime en ese tiempo; no interpreto el texto porque solo tengo el `.hex` del firmware.
+- **Autoría:** ejecución mía; script y análisis desarrollados con asistencia de Claude (IA).

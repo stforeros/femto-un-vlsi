@@ -1,0 +1,4 @@
+ancho de bit medido: 8320 ns (120192 baudios) | intervalos mas comunes (ns): [(8320, 100), (16640, 50), (362440, 17), (24960, 10)]
+caracteres: 30 | errores de formato: 0
+primer caracter a los 673660 ns, ultimo a los 18465460 ns
+TEXTO: 'IN\nIN\nIN\nIN\nIN\nIN\nIN\nIN\nIN\nIN\n'

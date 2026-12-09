@@ -35,13 +35,24 @@ Reproducir: `./scripts/simular_combo.sh rtl/MappedSPIFlash_exp2.v rtl/MappedSPIR
 
 Reproducir: `python3 scripts/comparar_rdata.py /tmp/versiones/combo2.vcd`.
 
+## Salida de la UART (simulación de 18,9 ms, 8N1, ancho de bit medido 8320 ns)
+
+| Variante | Caracteres | Texto | Errores de formato |
+|---|---|---|---|
+| flash antigua + RAM original | 12 | `IN\n8*90072\n\r` | 0 |
+| `combo1` | 12 | `IN\n8*90072\n\r` | 0 |
+| `combo2` | 12 | `IN\n8*90072\n\r` | 0 |
+| `exp2` + RAM original (control) | 30 | `IN\n` repetido 10 veces (el firmware reinicia) | 0 |
+
+Reproducir: `python3 scripts/decodificar_uart.py /tmp/versiones/combo2.vcd`. Salidas completas: `docs/uart_*.txt`. No interpreto el significado del texto: solo tengo el `.hex` del firmware, no su código fuente.
+
 ## Hallazgo: exp2 no ejecuta el programa completo
 Comparando la secuencia de palabras con `705a9c8`, coincide hasta la 131; en la 132 (justo después de un `ret`) exp2 entrega las instrucciones de arranque (`0x10137`...). Se repite cada 131 palabras (22 apariciones de `0x10137` contra 2 en la antigua). Causa medida: lectura de RAM con un flanco de SCK perdido (comando y dirección desplazados un bit) que entrega `0x7fffffff`; ver docs/bugs.md.
 
 ## Pendiente
 - Bit de más en las escrituras de RAM (65 flancos).
 - Una lectura de `combo2` con valores `x`.
-- Comparar la salida de la UART entre versiones.
+- Interpretar el texto que imprime el firmware (no tengo su código fuente).
 - Bugs 2 y 3 (RAM): medir con el mismo método.
 - Síntesis con Yosys: TODO.
 - Capturas de GTKWave en `docs/img/`: TODO.
