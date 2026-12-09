@@ -1,62 +1,70 @@
-# femto-un-vlsi
+# femto-un-vlsi: bugs del SPI de femto_UN, medidos y corregidos en simulación
 
-Trabajo del semestre de VLSI sobre el procesador RISC-V **femto_UN** (FemtoRV32 Quark, Tiny Tapeout, Universidad Nacional de Colombia): pruebas del chip, corrección de fallos en Verilog y simulación de la memoria flash y la RAM SPI.
+Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32 Quark) con UART y controladores SPI para flash y RAM, pensado para Tiny Tapeout. El chip tuvo fallos de fábrica en esos controladores; algunos se pueden corregir en Verilog. Este repositorio **mide** esos fallos en simulación, encuentra su causa en el código y prueba correcciones propias.
 
-**Autor:** Steven Leonardo Forero Sanabria
-**Contexto:** trabajo desarrollado en equipo durante el semestre; este repositorio documenta mi parte y mis propias corridas.
+> **Asistencia de IA.** El diagnóstico, los scripts de análisis, las variantes de Verilog y la redacción de estos documentos los desarrollé con ayuda de Claude (Anthropic). Las simulaciones las ejecuté yo en mi máquina y los resultados de `docs/` salen de esas corridas.
 
-> Completa cada sección con tus resultados reales. Los marcadores `TODO` indican lo que falta por llenar.
+## Alcance
 
-## Alcance (sé honesto aquí)
+**Hecho por mí en este repositorio**
+- Simulé con Icarus Verilog el SoC con el testbench del curso, y analicé los VCD con scripts propios (`scripts/`).
+- Medí el bug de la flash en tres versiones del controlador y el defecto de la RAM; deduje su causa en el código y la comprobé con experimentos.
+- Probé tres variantes de Verilog (`rtl/`): dos para la flash y una para la RAM.
 
-**1. Hecho y verificado por mí** (corrí la simulación y tengo el resultado)
-- TODO: ej. "Simulación del controlador SPI Flash con Icarus Verilog y GTKWave"
-- TODO
+**Hecho por mí durante el semestre, en equipo**
+- Escribir Verilog de las correcciones del equipo y simular la flash y la RAM. No guardé esos archivos en un repositorio propio, así que no puedo mostrarlos aquí; este repositorio reproduce el trabajo con mediciones propias.
 
-**2. Hecho en equipo o basado en otros trabajos** (con crédito en `REFERENCIAS.md`)
-- TODO: ej. "RTL base del procesador y modelos de memoria (curso)"
-- TODO
+**Hecho por el curso o por el equipo (no es mío)**
+- El diseño de femto_UN, el testbench, los modelos de memoria, el firmware y la documentación de los tres bugs.
+- La corrección de la flash del commit `b28ff83` (autor: cicamargoba).
+- El trabajo de mis compañeros (ver `REFERENCIAS.md`).
 
-**3. No realizado**
-- Pruebas en FPGA o sobre el chip fabricado (no se hicieron por mi parte; ver `REFERENCIAS.md` para quienes sí las documentaron).
+**No hecho**
+- Pruebas en FPGA ni en el chip fabricado.
+- Síntesis con Yosys (no la ejecuté; no hay archivos de síntesis en este repo).
+- Simulación con temporización real (post-síntesis): todo es simulación **RTL** con el modelo de memoria del curso.
+- Bug 2 de la RAM (31 bits capturados al leer): sin medir todavía.
+- Comparar datos de RAM ni la salida de la UART entre versiones.
 
-## Contexto técnico
+## Resultados principales
 
-El chip fabricado tenía fallos en los controladores SPI, documentados en el repositorio del curso (cicamargoba/VLSI, sección 10):
+| | Qué se encontró | Evidencia |
+|---|---|---|
+| Flash, versiones antiguas | 65 flancos de SCK por lectura y subida de SCK simultánea con CS | `docs/comparacion_versiones_flash.txt` |
+| Flash, versión corregida del curso (`b28ff83`) | Con este testbench entrega los datos **desplazados un bit** y el CPU se sale del programa | `docs/bugs.md` |
+| Flash, variante propia `exp2` | Datos correctos, 64/64 flancos, retardo CS->SCK constante | `docs/resultados.md` |
+| RAM, controlador original | **Algunas transacciones pierden un flanco** (7 de 116; 70 de 302 con `exp2`) y comando y dirección llegan desplazados un bit | `docs/bugs.md`, `docs/ram_*.txt` |
+| RAM, causa | `CLK` corre libre y `CS_N` baja en una fase cualquiera; si la primera subida queda a 280 ns o más de CS, se pierde un flanco | `docs/bugs.md` |
+| RAM, variante propia `ALIGN` | 0 de 116 transacciones corridas; el programa ejecuta la misma secuencia de instrucciones que la versión antigua | `docs/combo1_salida.txt` |
 
-1. La flash se lee con 65 flancos de SCK y hay skew entre CS y SCK.
-2. La lectura de la RAM captura 31 bits en vez de 32.
-3. La escritura en la RAM se envía sin el comando WREN previo.
-
-Detalle de lo que yo observé y corregí: `docs/bugs.md`.
+Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`.
 
 ## Estructura
 
+- `scripts/`: análisis de VCD y simulación (`analizar_spi.py`, `analizar_ram.py`, `muestrear_vcd.py`, `valores_vcd.py`, `comparar_secuencias.py`, `comparar_versiones.sh`, `simular_variante.sh`, `simular_combo.sh`).
+- `rtl/`: variantes propias (ver `rtl/README.md`).
+- `docs/`: bugs, resultados y salidas de las corridas.
+- `firmware/`: nota sobre el firmware usado (ver `firmware/README.md`).
+
+## Cómo reproducir
+
+Requisitos: `iverilog`, `python3`, `git` (y `gtkwave` opcional). Los scripts esperan los repositorios del curso en `~/repositorio`; se pueden mover con las variables `CURSO` y `FEMTO`.
+
+```bash
+mkdir -p ~/repositorio && cd ~/repositorio
+git clone https://github.com/cicamargoba/femto_UN.git femto_UN
+git clone https://github.com/cicamargoba/VLSI VLSI
+git clone https://github.com/stforeros/femto-un-vlsi.git
+cd femto-un-vlsi
+
+./scripts/comparar_versiones.sh                                  # flash: tres versiones del curso
+./scripts/simular_variante.sh rtl/MappedSPIFlash_exp2.v exp2     # flash propia
+./scripts/simular_combo.sh rtl/MappedSPIFlash_exp2.v rtl/MappedSPIRAM_exp1.v combo1   # flash + RAM propias
+
+# comparar la secuencia de instrucciones contra la version antigua
+M="femto0.mapped_spi_flash.rdata femto0.mapped_spi_flash.rbusy"
+python3 scripts/muestrear_vcd.py /tmp/versiones/705a9c8.vcd $M 100000 | sed -n 2p | tr -d "[]' " | tr ',' '\n' > /tmp/versiones/palabras_705a9c8.txt
+python3 scripts/comparar_secuencias.py /tmp/versiones/palabras_705a9c8.txt /tmp/versiones/palabras_combo1.txt
 ```
-rtl/        Verilog del diseño (con comentarios de qué se cambió)
-sim/        Testbenches, modelos de memoria y script de simulación
-firmware/   Programas de prueba en ensamblador RISC-V
-synth/      Script de Yosys y logs de síntesis
-docs/       Guía de Windows, bugs encontrados, resultados y capturas
-```
 
-## Cómo reproducir (Windows)
-
-Ver `docs/guia_windows.md` para instalar las herramientas. Luego, desde PowerShell en la raíz del repo:
-
-```powershell
-.\sim\run_sim.ps1 -Top tb_ejemplo -Files rtl\mi_modulo.v,sim\tb_ejemplo.v
-.\synth\run_synth.ps1 -Top mi_modulo
-```
-
-## Resultados
-
-Ver `docs/resultados.md`.
-
-## Herramientas
-
-Icarus Verilog, GTKWave y Yosys (versiones: TODO, se ven con `iverilog -V` y `yosys -V`).
-
-## Créditos
-
-Ver `REFERENCIAS.md`.
+Los resultados se obtuvieron con `femto_UN` en el commit `b28ff83` y `VLSI` en `cf2d062`; `comparar_versiones.sh` necesita el historial completo de `femto_UN` (clon no superficial). Las salidas intermedias quedan en `/tmp/versiones/`.

@@ -1,3 +1,3 @@
-# firmware/
+# Firmware
 
-Programas de prueba en ensamblador RISC-V (por ejemplo, un "hola mundo" por UART) y cómo los ensamblaste a `.hex` o `.bin`. Si no los escribiste tú, indica el origen en `REFERENCIAS.md`.
+Las simulaciones usan `firmware_flash.hex` del repositorio del curso (`VLSI/tinytapeout`). No se incluye aquí porque no es mío. Las palabras que entrega la flash en cada corrida se extraen del VCD con `scripts/muestrear_vcd.py`.
