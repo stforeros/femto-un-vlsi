@@ -7,6 +7,8 @@ from collections import Counter
 vcd = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 T0 = int(sys.argv[3]) if len(sys.argv) > 3 else 0      # ventana opcional en ns
 T1 = int(sys.argv[4]) if len(sys.argv) > 4 else -1
+T0 = int(sys.argv[3]) if len(sys.argv) > 3 else 0      # ventana opcional en ns
+T1 = int(sys.argv[4]) if len(sys.argv) > 4 else -1
 want = {"clk": "spi_clk_ram", "cs": "spi_cs_n_ram", "mosi": "spi_mosi_ram", "miso": "spi_miso_ram"}
 ids = {}
 with open(vcd) as f:
