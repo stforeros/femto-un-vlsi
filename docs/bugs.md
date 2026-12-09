@@ -12,8 +12,8 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
   - Retardo de CS bajando al primer flanco de subida de SCK: 0 ns en 244 lecturas (setup nulo), 40 ns en 1250 y 80 ns en 473.
   - `spi_clk` oscila con CS en alto (28374 flancos de subida fuera de las lecturas).
 - **Resultado con la versión corregida** (`b28ff83`, 2026-09-28), sobre 2426 lecturas: 64 flancos de subida y 64 de bajada en todas, ningún flanco coincide con un cambio de CS, retardo CS→SCK constante de 80 ns. Quedan 33 flancos de subida con CS en alto, por explicar.
-- **Corrección (según el diff de `b6751f9` a `b28ff83`):** `CLK` se fuerza a 0 mientras la FSM está en `WAIT_STRB`; `snd_bitcount` pasa de 32 a 31 y la condición de salida de `SEND` de `== 1` a `== 0`; se agrega la señal `clk_div_rise`. TODO: revisar el cambio en el estado `RECEIVE` (el diff se cortó).
-- **Autoría:** medición y análisis, míos. La corrección es el commit `b28ff83` del repositorio femto_UN (TODO: autor con `git log -1 --format=%an b28ff83`); no la escribí yo.
+- **Corrección (según el diff de `b6751f9` a `b28ff83`):** (1) `CLK` y el divisor de reloj se ponen a 0 mientras la FSM espera en `WAIT_STRB`, lo que detiene la oscilación de SCK con CS en alto; (2) en `SEND`, `snd_bitcount` arranca en 31 y la condición de salida pasa de `== 1` a `== 0`; (3) `RECEIVE` avanza con una señal nueva, `clk_div_rise` (pulso a mitad del periodo del divisor), en lugar de `clk_div`, y termina cuando `rcv_bitcount == 1` capturando ese último bit, en vez de esperar a `== 0`. Mi interpretación: la versión antigua hacía una iteración de recepción de más, que es el ciclo extra del curso.
+- **Autoría:** medición y análisis, míos. La corrección es el commit `b28ff83` de `cicamargoba` (2026-09-28) en femto_UN; no la escribí yo.
 - **Limitación:** es simulación RTL. El efecto en el chip real (leer 0x06 en lugar de 0x03) lo documentan otros trabajos con pruebas en hardware, no este.
 - **Capturas:** TODO (`docs/img/`).
 
