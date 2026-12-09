@@ -39,6 +39,18 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 
 Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`.
 
+## Capturas de GTKWave
+
+Transacción de RAM **corrida** (`exp2`, a los 1836,6 µs): SCK sube en el mismo instante en que CS baja. Ese flanco no cuenta dentro de la transacción: se miden 63 flancos en vez de 64 y el comando se decodifica como `0x6` en lugar de `0x3`. Línea de tiempo en texto: `docs/ventana_ram_corrida_exp2.txt`.
+
+![RAM corrida](docs/img/ram_corrida_exp2.png)
+
+Transacción **normal** (`combo1`, a los 237,9 µs): la primera subida de SCK llega 160 ns después de bajar CS. Antes de que CS baje, SCK corre libre con periodo de 440 ns. Línea de tiempo: `docs/ventana_ram_normal_combo1.txt`.
+
+![RAM normal](docs/img/ram_normal_combo1.png)
+
+Este ejemplo es de la familia de 0 ns; las demás transacciones corridas (280 a 400 ns de retardo) pierden el flanco por otro mecanismo, descrito en `docs/bugs.md`.
+
 ## Estructura
 
 - `scripts/`: análisis de VCD y simulación (`analizar_spi.py`, `analizar_ram.py`, `muestrear_vcd.py`, `valores_vcd.py`, `comparar_secuencias.py`, `comparar_versiones.sh`, `simular_variante.sh`, `simular_combo.sh`).
