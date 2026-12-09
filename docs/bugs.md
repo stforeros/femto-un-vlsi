@@ -22,11 +22,14 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
 
 ## Bug 2: RAM captura 31 bits
 (Del curso: el controlador termina antes y el bit 31 queda con el valor anterior.)
-- TODO
+- Medido y corregido en simulación: ver la sección «Bug 2 (RAM captura 31 bits en lectura): medido y corregido en simulación», más abajo.
 
 ## Bug 3: Escritura sin WREN
 (Del curso: el controlador envía WRITE sin WREN previo; el modelo de simulación lo ocultaba.)
-- TODO
+- **Qué se mide** (`scripts/analizar_ram.py`): en las escrituras de todas las versiones (53 en la antigua, 112 en `exp2`, 60 en `combo1`, 62 en `combo2`) no hay un comando WREN (`0x06`) delante. No existe ninguna transacción de 8 flancos, que sería la de un WREN, en ninguna de las corridas. Los `0x6` que aparecen en `exp2` son lecturas corridas de 63 flancos (ver el hallazgo de la RAM), no WREN.
+- **Efecto en simulación:** ninguno visible. Las lecturas posteriores devuelven los datos escritos (por ejemplo, tras escribir `0x12c` en `0x30`, la lectura de `0x30` devuelve `0x12c`), así que el modelo `spiram.v` acepta escrituras sin WREN.
+- **Corrección:** no probé ninguna. En un chip real, según la documentación del curso, la escritura sin WREN no se completaría; eso no lo verifiqué aquí.
+- **Limitación:** simulación RTL con el modelo del curso, sin hardware.
 
 
 ## Hallazgo propio: transacciones de la RAM con un flanco de SCK perdido
@@ -37,7 +40,7 @@ Los defectos SPI están documentados en el repositorio del curso (cicamargoba/VL
 - **Causa** (deducida del código y confirmada con el experimento de abajo): en `MappedSPIRAM.v` el reloj `CLK` corre libre (cambia con `div_counter==5` y `==10`, periodo de 11 ciclos = 440 ns) y `CS_N` baja cuando `WAIT_INST` ve `rd`/`wr`, en cualquier fase. Si la primera subida de `CLK` queda a 7 ciclos o más (280 ns) de la caída de CS, el primer desplazamiento (`clk_div`, con contador en 0) ocurre antes de esa subida: el primer bit de MOSI sale sin muestrearse y la transacción pierde un flanco. El umbral que predice el código (240 ns bien, 280 ns mal) es el que se midió.
 - **Corrección propia** (`rtl/MappedSPIRAM_exp1.v`): estado nuevo `ALIGN`. `WAIT_INST` ya no baja `CS_N`; `ALIGN` espera `div_counter == 1` y entonces baja CS, así toda transacción empieza en la misma fase. `rbusy`/`wbusy` se activan igual que antes.
 - **Resultado** (flash `exp2` + RAM `exp1`, corrida `combo1`, `docs/combo1_salida.txt`): 0 de 116 transacciones corridas (antes 7 y 70); retardo CS->SCK constante de 160 ns en las 116; sin reinicios del firmware (2 apariciones de `0x10137`, las del arranque); 163 valores distintos del PC, como la versión antigua. Con `scripts/comparar_secuencias.py`, la secuencia de palabras de la flash coincide con la de la versión antigua en las 1563 posiciones completas (la 1564.ª era una lectura cortada por el fin de la simulación), tras colapsar las vueltas de los bucles de espera; el control con `exp2` sola diverge en la posición 102.
-- **Limitaciones:** simulación RTL con el modelo del curso, sin hardware; la comparación ignora cuántas veces gira cada bucle de espera y no compara datos de RAM ni la salida de la UART.
+- **Limitaciones:** simulación RTL con el modelo del curso, sin hardware; la comparación ignora cuántas veces gira cada bucle de espera; los datos de RAM y la salida de la UART se comparan en las secciones de Bug 2 y de la UART, más abajo.
 - **Sin resolver:** el bit de más en las escrituras (65 flancos) y una lectura de `combo2` que sigue con valores `x`.
 - **Aparte, también medido:** las 53 y 112 escrituras normales llevan 33 bits de datos (65 flancos); la RAM se queda con los primeros 32. Ninguna escritura va precedida de un WREN real (el comando `0x6` que aparece en exp2 es una lectura corrida, no un WREN). Las lecturas normales llevan 32 bits en el cable.
 
