@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Analiza spi_clk respecto a spi_cs_n en un VCD, separando los flancos que
 coinciden en el tiempo con los cambios de CS.
-Uso: python3 analizar_spi.py archivo.vcd
+Uso: python3 analizar_spi.py archivo.vcd [nombre_clk nombre_cs]
+(por defecto spi_clk y spi_cs_n; para la RAM: spi_clk_ram spi_cs_n_ram)
 """
 import sys
 from bisect import bisect_left, bisect_right
@@ -62,8 +63,8 @@ def igual(lista, t):
     return bisect_right(lista, t) - bisect_left(lista, t)
 
 
-def main(path):
-    cs_ev, clk_r, clk_f = leer(path)
+def main(path, clk_name="spi_clk", cs_name="spi_cs_n"):
+    cs_ev, clk_r, clk_f = leer(path, clk_name=clk_name, cs_name=cs_name)
     trans, tf = [], None
     for t, v in cs_ev:
         if v == "0":
@@ -95,6 +96,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 4):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(*sys.argv[1:])
