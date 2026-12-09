@@ -1,0 +1,13 @@
+/home/steven/repositorio/femto_UN/src/femto.v:34: warning: input port spi_miso_ram is coerced to inout.
+== combo1: flash=MappedSPIFlash_exp2.v ram=MappedSPIRAM_exp1.v ==
+lecturas de flash: 1979 | apariciones de 0x10137 (arranques): 2
+comparacion con la version antigua (primeras 1967 palabras): /tmp/versiones/_a.txt /tmp/versiones/_b.txt differ: byte 4148, line 407
+transacciones RAM: 116
+comandos: {'0x2': 60, '0x3': 56}
+transacciones por numero de flancos SCK: {64: 56, 65: 60}
+corridas (0): retardo CS baja -> subida >= (ps) []
+normales (116): retardo CS baja -> subida >= (ps) [(160000, 116)]
+tt_um_femto_TB.uut.femto0.CPU.PC
+  cambios: 1958 | valores distintos: 163
+  primeros distintos: ['x', '0x0', '0x4', '0x8', '0xc', '0x10', '0x14', '0x18', '0x1c', '0x20', '0x24', '0x28']
+  ultimo valor: x
