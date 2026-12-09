@@ -1,0 +1,22 @@
+
+== normales (cmd 0x3, 64 flancos): 56 lecturas | con bit 31 = 1 en el cable: 0
+   rdata = (cable sin bit 31) con bit 31 = bit 0 del rdata anterior: coincide en 45 de 54
+   igual                                         55
+   con x                                         1
+   cable        rdata        clase                       veces
+   0x12c        0x12c        igual                       9
+   0x1f4        0x1f4        igual                       8
+   0x3          0x3          igual                       6
+   0x194        0x194        igual                       4
+   0xa0         0xa0         igual                       3
+   0x32         0x32         igual                       3
+   0x30         0x30         igual                       2
+   0x258        0x258        igual                       1
+   0x2bc        0x2bc        igual                       1
+   0x50         0x50         igual                       1
+   0x54         0x54         igual                       1
+   0x58         0x58         igual                       1
+
+== corridas (cmd 0x6, 63 flancos): 0 lecturas | con bit 31 = 1 en el cable: 0
+   rdata = (cable sin bit 31) con bit 31 = bit 0 del rdata anterior: coincide en 0 de 0
+   cable        rdata        clase                       veces

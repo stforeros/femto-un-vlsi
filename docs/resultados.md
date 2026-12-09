@@ -20,16 +20,28 @@ Salida de las corridas del curso: `docs/comparacion_versiones_flash.txt`.
 | flash antigua + RAM original | 116 | 7 | 40-240 ns normales; 0 y 320-400 ns las corridas |
 | `exp2` + RAM original | 302 | 70 | 120-240 ns normales; 0 y 280-320 ns las corridas |
 | `exp2` + RAM `ALIGN` (`combo1`) | 116 | **0** | 160 ns en todas |
+| `exp2` + RAM `ALIGN` + captura de 32 bits (`combo2`) | 118 | **0** | 160 ns en todas |
 
 Reproducir: `./scripts/simular_combo.sh rtl/MappedSPIFlash_exp2.v rtl/MappedSPIRAM_exp1.v combo1` y `python3 scripts/comparar_secuencias.py /tmp/versiones/palabras_705a9c8.txt /tmp/versiones/palabras_combo1.txt`.
+
+## RAM, Bug 2: lecturas con `rdata` distinto del cable
+
+| Variante | Lecturas normales | `rdata` distinto del cable |
+|---|---|---|
+| flash antigua + RAM original | 56 | 18 (más 2 con `x`) |
+| `exp2` + RAM original | 120 | 21 |
+| `combo1` | 56 | 7 (más 2 con `x`) |
+| `combo2` (RAM con captura de 32 bits) | 56 | **0** (una con `x`) |
+
+Reproducir: `python3 scripts/comparar_rdata.py /tmp/versiones/combo2.vcd`.
 
 ## Hallazgo: exp2 no ejecuta el programa completo
 Comparando la secuencia de palabras con `705a9c8`, coincide hasta la 131; en la 132 (justo después de un `ret`) exp2 entrega las instrucciones de arranque (`0x10137`...). Se repite cada 131 palabras (22 apariciones de `0x10137` contra 2 en la antigua). Causa medida: lectura de RAM con un flanco de SCK perdido (comando y dirección desplazados un bit) que entrega `0x7fffffff`; ver docs/bugs.md.
 
 ## Pendiente
-- Bug 2 (31 bits en lectura de RAM): medir con una lectura cuyo bit 31 sea 1.
 - Bit de más en las escrituras de RAM (65 flancos).
-- Comparar también datos de RAM y salida de la UART entre versiones.
+- Una lectura de `combo2` con valores `x`.
+- Comparar la salida de la UART entre versiones.
 - Bugs 2 y 3 (RAM): medir con el mismo método.
 - Síntesis con Yosys: TODO.
 - Capturas de GTKWave en `docs/img/`: TODO.

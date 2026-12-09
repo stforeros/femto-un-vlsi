@@ -9,7 +9,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 **Hecho por mí en este repositorio**
 - Simulé con Icarus Verilog el SoC con el testbench del curso, y analicé los VCD con scripts propios (`scripts/`).
 - Medí el bug de la flash en tres versiones del controlador y el defecto de la RAM; deduje su causa en el código y la comprobé con experimentos.
-- Probé tres variantes de Verilog (`rtl/`): dos para la flash y una para la RAM.
+- Probé cuatro variantes de Verilog (`rtl/`): dos para la flash y dos para la RAM.
 
 **Hecho por mí durante el semestre, en equipo**
 - Escribir Verilog de las correcciones del equipo y simular la flash y la RAM. No guardé esos archivos en un repositorio propio, así que no puedo mostrarlos aquí; este repositorio reproduce el trabajo con mediciones propias.
@@ -23,8 +23,7 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 - Pruebas en FPGA ni en el chip fabricado.
 - Síntesis con Yosys (no la ejecuté; no hay archivos de síntesis en este repo).
 - Simulación con temporización real (post-síntesis): todo es simulación **RTL** con el modelo de memoria del curso.
-- Bug 2 de la RAM (31 bits capturados al leer): sin medir todavía.
-- Comparar datos de RAM ni la salida de la UART entre versiones.
+- Comparar la salida de la UART entre versiones.
 
 ## Resultados principales
 
@@ -36,6 +35,8 @@ Trabajo del semestre de VLSI (UNAL) sobre **femto_UN**, un SoC RISC-V (FemtoRV32
 | RAM, controlador original | **Algunas transacciones pierden un flanco** (7 de 116; 70 de 302 con `exp2`) y comando y dirección llegan desplazados un bit | `docs/bugs.md`, `docs/ram_*.txt` |
 | RAM, causa | `CLK` corre libre y `CS_N` baja en una fase cualquiera; si la primera subida queda a 280 ns o más de CS, se pierde un flanco | `docs/bugs.md` |
 | RAM, variante propia `ALIGN` | 0 de 116 transacciones corridas; el programa ejecuta la misma secuencia de instrucciones que la versión antigua | `docs/combo1_salida.txt` |
+| RAM, Bug 2 | `rdata[31]` toma el bit 0 del `rdata` anterior (se capturan 31 bits); la predicción acierta en 238 de 238 lecturas | `docs/bugs.md`, `docs/rdata_*.txt` |
+| RAM, variante propia con captura de 32 bits (`combo2`) | 0 de 56 lecturas con `rdata` distinto del cable (antes 7 en `combo1`) | `docs/combo2_salida.txt` |
 
 Detalle, límites y lo que sigue sin explicar: `docs/bugs.md` y `docs/resultados.md`.
 
